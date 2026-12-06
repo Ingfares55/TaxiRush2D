@@ -1,0 +1,147 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace TaxiRush2D
+{
+    /// <summary>
+    /// Owner: Mohamed Ishak Sakkej (SWE2409143)
+    /// Controls the In-Game HUD (Timer, Fare/Quota, Car HP, Nitro, Combo)
+    /// and Pause / Win / Game Over panels.
+    /// </summary>
+    public class UIManager : MonoBehaviour
+    {
+        public static UIManager Instance { get; private set; }
+
+        [Header("HUD Elements")]
+        [SerializeField] private TMP_Text timerText;
+        [SerializeField] private TMP_Text fareText;
+        [SerializeField] private TMP_Text comboText;
+        [SerializeField] private TMP_Text levelTitleText;
+        [SerializeField] private Slider healthBar;
+        [SerializeField] private Slider nitroBar;
+
+        [Header("Overlay Panels")]
+        [SerializeField] private GameObject pausePanel;
+        [SerializeField] private GameObject winPanel;
+        [SerializeField] private GameObject gameOverPanel;
+        [SerializeField] private TMP_Text gameOverReasonText;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+        }
+
+        private void Start()
+        {
+            SetPausePanelVisible(false);
+            if (winPanel != null) winPanel.SetActive(false);
+            if (gameOverPanel != null) gameOverPanel.SetActive(false);
+
+            BindEvents();
+        }
+
+        private void OnDestroy()
+        {
+            UnbindEvents();
+        }
+
+        private void BindEvents()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnTimerUpdated += UpdateTimer;
+                GameManager.Instance.OnFareUpdated += UpdateFare;
+                GameManager.Instance.OnComboUpdated += UpdateCombo;
+                GameManager.Instance.OnLevelWon += ShowWinScreen;
+                GameManager.Instance.OnLevelLost += ShowGameOverScreen;
+            }
+
+            CarHealth carHealth = FindFirstObjectByType<CarHealth>();
+            if (carHealth != null)
+            {
+                carHealth.OnHealthChanged += UpdateHealth;
+            }
+
+            TaxiController taxi = FindFirstObjectByType<TaxiController>();
+            if (taxi != null)
+            {
+                taxi.OnNitroChanged += UpdateNitro;
+            }
+        }
+
+        private void UnbindEvents()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnTimerUpdated -= UpdateTimer;
+                GameManager.Instance.OnFareUpdated -= UpdateFare;
+                GameManager.Instance.OnComboUpdated -= UpdateCombo;
+                GameManager.Instance.OnLevelWon -= ShowWinScreen;
+                GameManager.Instance.OnLevelLost -= ShowGameOverScreen;
+            }
+        }
+
+        public void SetLevelTitle(string title)
+        {
+            if (levelTitleText != null) levelTitleText.text = title;
+        }
+
+        public void UpdateTimer(float secondsRemaining)
+        {
+            if (timerText == null) return;
+            int clamped = Mathf.Max(0, Mathf.CeilToInt(secondsRemaining));
+            int mins = clamped / 60;
+            int secs = clamped % 60;
+            timerText.text = $"{mins:00}:{secs:00}";
+        }
+
+        public void UpdateFare(int currentFare, int targetQuota)
+        {
+            if (fareText != null)
+            {
+                fareText.text = $"${currentFare} / ${targetQuota}";
+            }
+        }
+
+        public void UpdateCombo(int comboMultiplier)
+        {
+            if (comboText == null) return;
+            comboText.gameObject.SetActive(comboMultiplier > 1);
+            comboText.text = $"x{comboMultiplier} TIP COMBO!";
+        }
+
+        public void UpdateHealth(float normalizedHealth)
+        {
+            if (healthBar != null) healthBar.value = Mathf.Clamp01(normalizedHealth);
+        }
+
+        public void UpdateNitro(float normalizedNitro)
+        {
+            if (nitroBar != null) nitroBar.value = Mathf.Clamp01(normalizedNitro);
+        }
+
+        public void SetPausePanelVisible(bool visible)
+        {
+            if (pausePanel != null) pausePanel.SetActive(visible);
+        }
+
+        public void ShowWinScreen()
+        {
+            Time.timeScale = 0f;
+            if (winPanel != null) winPanel.SetActive(true);
+        }
+
+        public void ShowGameOverScreen(string reason)
+        {
+            Time.timeScale = 0f;
+            if (gameOverReasonText != null) gameOverReasonText.text = reason;
+            if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        }
+    }
+}
