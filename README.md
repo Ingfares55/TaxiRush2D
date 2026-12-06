@@ -44,8 +44,10 @@ A 2D Top-Down Taxi Driving prototype built in **Unity 6 (`6000.6.12f1`)** for **
 
 ## 3. Shared Documentation Templates (`Docs/`)
 
-- [`Docs/Task_Division.md`](Docs/Task_Division.md) — Full task split, mini-deadlines, and grading reminders.
+- [`Docs/Task_Division.md`](Docs/Task_Division.md) — Full task split, mini-deadlines, shared contracts, and AI prompts.
 - [`Docs/DevelopmentLog.md`](Docs/DevelopmentLog.md) — **Update this after every task** (required for Report Appendix A).
+- [`Docs/Individual_Contribution_Record_Template.md`](Docs/Individual_Contribution_Record_Template.md) — Individual 1–2 page contribution record template (required for Report Appendix B).
+- [`Docs/Group_Report_Template.md`](Docs/Group_Report_Template.md) — Full 7-section Group Report outline showing who writes each part.
 - [`Docs/TestingTable.md`](Docs/TestingTable.md) — Log bugs found and fixes made (required for Report Section 5).
 - [`Docs/AssetCredits.md`](Docs/AssetCredits.md) — Record every external art/audio asset with creator, URL, and licence (required for Report Section 6).
 
