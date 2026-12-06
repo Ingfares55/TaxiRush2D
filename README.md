@@ -12,7 +12,7 @@ A 2D Top-Down Taxi Driving prototype built in **Unity 6 (`6000.6.12f1`)** for **
 1. **Install Unity `6000.6.12f1`** via Unity Hub (everyone must use the exact same version).
 2. **Clone the repository:**
    ```bash
-   git clone <YOUR_GITHUB_REPO_URL>
+   git clone https://github.com/isaac2606/TaxiRush2D.git
    cd TaxiRush2D
    ```
 3. **Create your own branch** before making any changes:
