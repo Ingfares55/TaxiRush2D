@@ -34,7 +34,7 @@ A 2D Top-Down Taxi Driving prototype built in **Unity 6 (`6000.6.12f1`)** for **
 
 | Member | Branch Name | Assigned Unity Scene | Assigned Scripts / Assets |
 | :--- | :--- | :--- | :--- |
-| **Mohamed Ishak Sakkej** (`SWE2409143`) | `feature/mohamed-ui-flow` | `MainMenu.unity` | `Assets/Scripts/UI/` (`SceneFlowManager.cs`, `UIManager.cs`), HUD/Pause/End UI, Final Build |
+| **Mohamed Ishak Sakkej** (`SWE2409143`) | `feature/mohamed-ui-flow` | `MainMenu.unity` | `Assets/Scripts/UI/` (`SceneFlowManager.cs`, `UIManager.cs`, `SaveManager.cs`, `MinimapController.cs`), HUD/Minimap/Pause/End UI, Final Build |
 | **Yasmine Ben Daoud** | `feature/yasmine-player-l1` | `Level1_Suburbs.unity` | `Assets/Scripts/Player/` (`TaxiController.cs`, `CarHealth.cs`) |
 | **Fares Maalej** | `feature/maalej-missions-l2` | `Level2_Downtown.unity` | `Assets/Scripts/Core/` (`GameManager.cs`, `PassengerManager.cs`, `ObjectiveArrow.cs`) |
 | **Ahmed Romdhane** | `feature/ahmed-traffic-l3` | `Level3_Night.unity` | `Assets/Scripts/Traffic/` (`TrafficCarAI.cs`, `PatrolCarAI.cs`) |
