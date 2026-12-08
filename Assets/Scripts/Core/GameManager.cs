@@ -12,8 +12,11 @@ namespace TaxiRush2D
         public static GameManager Instance { get; private set; }
 
         [Header("Level Rules")]
+        [SerializeField] private int levelNumber = 2;
         [SerializeField] private float levelDurationSeconds = 90f;
         [SerializeField] private int targetFareQuota = 300;
+
+        public int LevelNumber => levelNumber;
 
         public float TimeRemaining { get; private set; }
         public int CurrentFare { get; private set; }
