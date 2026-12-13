@@ -13,7 +13,9 @@
 | 2026-12-11 | Mohamed Ishak Sakkej | Added automatic per-scene BGM switching (Menu / Daytime / Night) and button click SFX to `SceneFlowManager.cs` | Done | Commit `2fb4682` (`Assets/Scripts/UI/SceneFlowManager.cs`) |
 | 2026-12-11 | Mohamed Ishak Sakkej | Added north-up rotation lock, zoom config, and Player tag fallback to `MinimapController.cs` | Done | Commit `4b549c9` (`Assets/Scripts/UI/MinimapController.cs`) |
 | 2026-12-12 | Mohamed Ishak Sakkej | Added dynamic green/amber/red color feedback to HUD Car HP bar in `UIManager.cs` | Done | Commit `e7034bc` (`Assets/Scripts/UI/UIManager.cs`) |
-| 2026-12-13 | Mohamed Ishak Sakkej | Added How-to-Play controls panel toggle and Reset Save feedback to `MainMenuController.cs` | Done | `Assets/Scripts/UI/MainMenuController.cs` |
+| 2026-12-13 | Mohamed Ishak Sakkej | Added How-to-Play controls panel toggle and Reset Save feedback to `MainMenuController.cs` | Done | Commit `6484ceb` (`Assets/Scripts/UI/MainMenuController.cs`) |
+| 2026-12-13 | Mohamed Ishak Sakkej | Merged 4 branches (`mohamed`, `sellami`, `yasmine`, `ahmed`) into `main`, verified Unity 6000.6.12f1 compilation, wired `MainMenuBackground` & HUD/Minimap into Levels 1 & 3 | Done | Commits `91afff0`, `a95694b`, `857282c` |
+| 2026-12-13 | Mohamed Ishak Sakkej | Upgraded all 4 top-down vehicle sprites (4x HD transparent PNGs), added live radar markers to `MinimapController.cs`, finalized `SaveManager`/`UIManager`/`MainMenuController` polish, and drafted Individual Contribution Record | Done | Commits `07944f4`, `6739209`, `97edf13`, `7d44157`, `Docs/Individual_Contribution_Record_SWE2409143.md` |
 | | Yasmine Ben Daoud | | | |
 | | Fares Maalej | | | |
 | 2026-12-07 | Ahmed Romdhane | Cloned repo, created `feature/ahmed-traffic-l3` branch, and implemented initial `TrafficCarAI.cs` & `PatrolCarAI.cs` | Done | `Assets/Scripts/Traffic/TrafficCarAI.cs`, `Assets/Scripts/Traffic/PatrolCarAI.cs` |
