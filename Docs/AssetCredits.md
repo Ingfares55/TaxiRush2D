@@ -4,7 +4,7 @@ All assets currently committed in the collections below were created specificall
 
 | Asset Collection | Category | Creator / Author | Source | Licence | Where Used |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Cars: `TaxiTopDown`, `TrafficSedanTopDown`, `PatrolCarTopDown`, `DeliveryTruckTopDown` | Art / Sprites | Copilot-assisted generation at Fares Sellami's direction | Original assets in `Assets/Art/Sprites/Cars/` | CC0 1.0 dedication | Player taxi, traffic, patrol and delivery vehicles |
+| Cars: `TaxiTopDown`, `TrafficSedanTopDown`, `PatrolCarTopDown`, `DeliveryTruckTopDown` | Character / Vehicle Sprites | AI-assisted top-down vehicle sprites directed by Mohamed Ishak Sakkej & Fares Sellami | Original assets in `Assets/Art/Sprites/Cars/` (384x512 transparent PNGs) | Project Original | Player taxi, traffic, patrol and delivery vehicles |
 | `RoadAsphalt`, `RoadCenterLine`, `RoadCrosswalk` | Art / Tilemaps | TaxiRush2D project contribution (self-made, procedurally drawn) | Original project files in `Assets/Art/Tilemaps/`; no external pack used | CC0 1.0 dedication | Roads and intersections |
 | `BrickFlatTopDown`, `ConcreteFlatTopDown` | Art / Sprites | Copilot-assisted generation at Fares Sellami's direction | Original assets in `Assets/Art/Sprites/Buildings/` | CC0 1.0 dedication | City-block props |
 | `RepairWrench`, `NitroCanister`, `RoadblockCone`, `FareToken` | Art / Sprites | Copilot-assisted generation at Fares Sellami's direction | Original assets in `Assets/Art/Sprites/Pickups/` | CC0 1.0 dedication | Pickup and hazard visuals |
