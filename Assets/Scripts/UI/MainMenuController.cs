@@ -15,6 +15,10 @@ namespace TaxiRush2D
         [SerializeField] private Button[] levelButtons;
         [SerializeField] private TMP_Text[] levelStatusTexts;
 
+        [Header("Optional Panels & Feedback")]
+        [SerializeField] private GameObject controlsPanel;
+        [SerializeField] private TMP_Text resetFeedbackText;
+
         private static readonly string[] LevelNames =
         {
             "Level 1: Morning Suburbs",
@@ -25,6 +29,8 @@ namespace TaxiRush2D
         private void Start()
         {
             Time.timeScale = 1f;
+            if (controlsPanel != null) controlsPanel.SetActive(false);
+            if (resetFeedbackText != null) resetFeedbackText.gameObject.SetActive(false);
             AudioManager.Instance?.PlayMenuBGM();
             RefreshLevelSelectUI();
         }
@@ -73,6 +79,30 @@ namespace TaxiRush2D
             AudioManager.Instance?.PlayButtonClick();
             SaveManager.Instance?.ResetAllProgress();
             RefreshLevelSelectUI();
+
+            if (resetFeedbackText != null)
+            {
+                resetFeedbackText.text = "Saved progress reset!";
+                resetFeedbackText.gameObject.SetActive(true);
+            }
+        }
+
+        public void ToggleControlsPanel()
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            if (controlsPanel != null)
+            {
+                controlsPanel.SetActive(!controlsPanel.activeSelf);
+            }
+        }
+
+        public void CloseControlsPanel()
+        {
+            AudioManager.Instance?.PlayButtonClick();
+            if (controlsPanel != null)
+            {
+                controlsPanel.SetActive(false);
+            }
         }
 
         public void OnQuitClicked()
