@@ -145,6 +145,15 @@ namespace TaxiRush2D
             }
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Time.timeScale = 1f;
+                Instance = null;
+            }
+        }
+
         public void QuitGame()
         {
             Time.timeScale = 1f;
