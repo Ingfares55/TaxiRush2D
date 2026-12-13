@@ -18,6 +18,7 @@ namespace TaxiRush2D
         [Header("Optional Panels & Feedback")]
         [SerializeField] private GameObject controlsPanel;
         [SerializeField] private TMP_Text resetFeedbackText;
+        [SerializeField] private TMP_Text totalStarsText;
 
         private static readonly string[] LevelNames =
         {
@@ -37,6 +38,19 @@ namespace TaxiRush2D
 
         public void RefreshLevelSelectUI()
         {
+            if (totalStarsText == null)
+            {
+                GameObject subObj = GameObject.Find("Subtitle");
+                if (subObj != null) totalStarsText = subObj.GetComponent<TMP_Text>();
+            }
+
+            if (totalStarsText != null && SaveManager.Instance != null)
+            {
+                int total = SaveManager.Instance.GetTotalStars();
+                int maxStars = SaveManager.Instance.GetMaxPossibleStars();
+                totalStarsText.text = $"Select a City District  |  Total Stars: {total} / {maxStars}";
+            }
+
             for (int i = 0; i < levelButtons.Length; i++)
             {
                 int levelNum = i + 1;

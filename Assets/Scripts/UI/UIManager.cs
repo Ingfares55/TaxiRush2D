@@ -55,7 +55,46 @@ namespace TaxiRush2D
             if (winPanel != null) winPanel.SetActive(false);
             if (gameOverPanel != null) gameOverPanel.SetActive(false);
 
+            EnsureOptionalHudLabels();
             BindEvents();
+        }
+
+        private void EnsureOptionalHudLabels()
+        {
+            if (winSummaryText == null && winPanel != null)
+            {
+                GameObject summaryObj = new GameObject("WinSummaryText", typeof(RectTransform), typeof(TextMeshProUGUI));
+                summaryObj.transform.SetParent(winPanel.transform, false);
+                RectTransform rect = summaryObj.GetComponent<RectTransform>();
+                rect.anchorMin = new Vector2(0.5f, 0.5f);
+                rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.anchoredPosition = new Vector2(0f, 92f);
+                rect.sizeDelta = new Vector2(540f, 64f);
+                TextMeshProUGUI tmp = summaryObj.GetComponent<TextMeshProUGUI>();
+                tmp.fontSize = 26;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = Color.white;
+                winSummaryText = tmp;
+            }
+
+            Transform mmFrame = transform.Find("MinimapFrame");
+            if (mmFrame != null && mmFrame.Find("RadarLabel") == null)
+            {
+                GameObject lblObj = new GameObject("RadarLabel", typeof(RectTransform), typeof(TextMeshProUGUI));
+                lblObj.transform.SetParent(mmFrame, false);
+                RectTransform rect = lblObj.GetComponent<RectTransform>();
+                rect.anchorMin = new Vector2(0f, 1f);
+                rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(0.5f, 0f);
+                rect.anchoredPosition = new Vector2(0f, 4f);
+                rect.sizeDelta = new Vector2(0f, 24f);
+                TextMeshProUGUI tmp = lblObj.GetComponent<TextMeshProUGUI>();
+                tmp.text = "CITY RADAR";
+                tmp.fontSize = 16;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = new Color(1f, 0.86f, 0.22f, 1f);
+            }
         }
 
         private void OnDestroy()
