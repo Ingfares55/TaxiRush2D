@@ -13,7 +13,7 @@ namespace TaxiRush2D
         [Header("Driving Settings")]
         [SerializeField] private float acceleration = 10f;
         [SerializeField] private float maxSpeed = 8f;
-        [SerializeField] private float turnSpeed = 200f;
+        [SerializeField] private float turnSpeed = 200f;    
         [SerializeField] private float driftFactor = 0.92f;
 
         [Header("Nitro Boost")]
@@ -55,8 +55,17 @@ namespace TaxiRush2D
 
         private void Update()
         {
-            moveInput = Input.GetAxisRaw("Vertical");
-            steerInput = Input.GetAxisRaw("Horizontal");
+            moveInput = Mathf.MoveTowards(
+    moveInput,
+    Input.GetAxisRaw("Vertical"),
+    3f * Time.deltaTime
+);
+
+steerInput = Mathf.MoveTowards(
+    steerInput,
+    Input.GetAxisRaw("Horizontal"),
+    4f * Time.deltaTime
+);
 
             nitroInput = Input.GetKey(KeyCode.LeftShift)
                         || Input.GetKey(KeyCode.RightShift)

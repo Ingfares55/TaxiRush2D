@@ -1,11 +1,9 @@
+
 using UnityEngine;
 
 namespace TaxiRush2D
 {
-    /// <summary>
-    /// Owner: Fares Maalej
-    /// Spawns passengers, handles pickup & drop-off trigger zones, and updates ObjectiveArrow.
-    /// </summary>
+    [RequireComponent(typeof(CircleCollider2D))]
     public class PassengerManager : MonoBehaviour
     {
         [Header("Spawn & Drop-Off Points")]
@@ -13,42 +11,126 @@ namespace TaxiRush2D
         [SerializeField] private Transform[] dropOffPoints;
         [SerializeField] private int baseFareReward = 75;
 
+        [Header("Delivery Settings")]
+        [SerializeField] private float deliveryTimeLimit = 25f;
+
         public Transform ActiveTarget { get; private set; }
         public bool HasPassenger { get; private set; }
 
+        private CircleCollider2D triggerZone;
+        private float deliveryStartTime;
+        private bool wasFastDelivery;
+        private int lastPickupIndex = -1;
+        private int lastDropOffIndex = -1;
+
+        private void Awake()
+        {
+            triggerZone = GetComponent<CircleCollider2D>();
+            triggerZone.isTrigger = true;
+            triggerZone.radius = 1.5f;
+        }
+
         private void Start()
         {
-            // TODO (Fares Maalej): Spawn initial passenger at a random pickup point.
             SpawnNextPassenger();
+        }
+
+        private void Update()
+        {
+            if (ActiveTarget != null)
+            {
+                transform.position = ActiveTarget.position;
+            }
         }
 
         public void SpawnNextPassenger()
         {
             HasPassenger = false;
-            if (pickupPoints == null || pickupPoints.Length == 0) return;
 
-            ActiveTarget = pickupPoints[Random.Range(0, pickupPoints.Length)];
-            // TODO (Fares Maalej): Instantiate/activate passenger visual & pickup zone marker.
+            if (pickupPoints == null || pickupPoints.Length == 0)
+            {
+                ActiveTarget = null;
+                Debug.LogError("No pickup points assigned!");
+                return;
+            }
+
+            int index = Random.Range(0, pickupPoints.Length);
+
+            if (pickupPoints.Length > 1)
+            {
+                while (index == lastPickupIndex)
+                    index = Random.Range(0, pickupPoints.Length);
+            }
+
+            lastPickupIndex = index;
+            ActiveTarget = pickupPoints[index];
         }
 
         public void OnPassengerPickedUp()
         {
-            HasPassenger = true;
-            if (dropOffPoints == null || dropOffPoints.Length == 0) return;
+            if (HasPassenger) return;
 
-            ActiveTarget = dropOffPoints[Random.Range(0, dropOffPoints.Length)];
-            // TODO (Fares Maalej): Activate drop-off zone marker & trigger AudioManager pickup SFX.
+            if (dropOffPoints == null || dropOffPoints.Length == 0)
+            {
+                Debug.LogError("No drop-off points assigned!");
+                return;
+            }
+
+            HasPassenger = true;
+            deliveryStartTime = Time.time;
+
+            int index = Random.Range(0, dropOffPoints.Length);
+
+            if (dropOffPoints.Length > 1)
+            {
+                while (index == lastDropOffIndex)
+                    index = Random.Range(0, dropOffPoints.Length);
+            }
+
+            lastDropOffIndex = index;
+            ActiveTarget = dropOffPoints[index];
+
+            AudioManager.Instance?.PlayPickup();
+
+            Debug.Log("Passenger picked up! Deliver to the cyan target.");
         }
 
-        public void OnPassengerDroppedOff(bool wasFastDelivery)
+        public void OnPassengerDroppedOff(bool fastDelivery)
         {
+            if (!HasPassenger) return;
+
             HasPassenger = false;
+            wasFastDelivery = fastDelivery;
+
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.AddFare(baseFareReward, wasFastDelivery);
+                GameManager.Instance.AddFare(
+                    baseFareReward,
+                    wasFastDelivery
+                );
             }
-            // TODO (Fares Maalej): Trigger cash SFX & floating +$ feedback, then spawn next passenger.
+
+            AudioManager.Instance?.PlayCash();
+
+            Debug.Log("Passenger delivered! Fare awarded.");
+
             SpawnNextPassenger();
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!other.CompareTag("Player"))
+                return;
+
+            if (!HasPassenger)
+            {
+                OnPassengerPickedUp();
+            }
+            else
+            {
+                bool fast = Time.time - deliveryStartTime <= deliveryTimeLimit;
+                OnPassengerDroppedOff(fast);
+            }
         }
     }
 }
