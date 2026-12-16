@@ -4,6 +4,10 @@ using UnityEngine.Tilemaps;
 
 namespace TaxiRush2D
 {
+    /// <summary>
+    /// Owner: Fares Maalej
+    /// Editor/context-menu helper to generate the Level 2 Downtown road grid and passenger points.
+    /// </summary>
     public class DowntownMapGenerator : MonoBehaviour
     {
         [Header("Road Settings")]
